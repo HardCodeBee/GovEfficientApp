@@ -1,0 +1,87 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/worker_back_button_instruction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="32dp"
+        android:clickable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:srcCompat="@android:drawable/ic_menu_revert" />
+
+    <TextView
+        android:id="@+id/tv_coordinator_instruction_wk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Coordinator id:"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_coordinator_instruction_wk_content" />
+
+    <TextView
+        android:id="@+id/tv_coordinator_instruction_wk_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text=""
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/tv_coordinator_instruction_wk"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_instruction_wk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Instruction :"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@+id/tv_coordinator_instruction_wk"
+        app:layout_constraintTop_toTopOf="@+id/tv_instruction_wk_content" />
+
+    <TextView
+        android:id="@+id/tv_instruction_wk_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text=""
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/tv_instruction_wk"
+        app:layout_constraintTop_toBottomOf="@+id/tv_coordinator_instruction_wk_content" />
+
+
+    <TextView
+        android:id="@+id/tv_assignedAT_instruction_wk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Assigned At :"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="@+id/tv_instruction_wk"
+        app:layout_constraintTop_toTopOf="@+id/tv_assignedAT_instruction_wk_content" />
+
+    <TextView
+        android:id="@+id/tv_assignedAT_instruction_wk_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text=""
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toEndOf="@+id/tv_assignedAT_instruction_wk"
+        app:layout_constraintTop_toBottomOf="@+id/tv_instruction_wk_content" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

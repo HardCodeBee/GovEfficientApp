@@ -1,0 +1,69 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/assignment_id_wk_done"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Assignment ID: #1"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/toi_wk_done"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Type of Issue: "
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_worker_detail_done"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1"
+                android:minWidth="88dip"
+                android:text="Detail" />
+
+            <Button
+                android:id="@+id/btn_instruction_done"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1.5"
+                android:minWidth="88dip"
+                android:text="Instruction" />
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/divider6"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#CCCCCC"
+            app:layout_constraintEnd_toEndOf="@+id/category_submitted"
+            app:layout_constraintStart_toStartOf="@+id/category_submitted"
+            app:layout_constraintTop_toBottomOf="@+id/category_submitted" />
+
+    </LinearLayout>
+
+</LinearLayout>

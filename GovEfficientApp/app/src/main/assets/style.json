@@ -1,0 +1,15 @@
+{
+  "version": 8,
+  "sources": {
+    "osm": {
+      "type": "raster",
+      "tiles": ["https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tileSize": 256
+    }
+  },
+  "layers": [{
+    "id": "base-layer",
+    "type": "raster",
+    "source": "osm"
+  }]
+}

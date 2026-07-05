@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:maplibre="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.maplibre.android.maps.MapView
+        android:id="@+id/mapPickerView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        maplibre:layout_constraintTop_toTopOf="parent"
+        maplibre:layout_constraintBottom_toTopOf="@+id/coordContainer"
+        maplibre:layout_constraintStart_toStartOf="parent"
+        maplibre:layout_constraintEnd_toEndOf="parent"/>
+
+    <LinearLayout
+        android:id="@+id/coordContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        maplibre:layout_constraintBottom_toBottomOf="parent"
+        maplibre:layout_constraintStart_toStartOf="parent"
+        maplibre:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/etLatitude"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Latitude"
+            android:inputType="numberDecimal"
+            android:enabled="false"/>
+
+        <EditText
+            android:id="@+id/etLongitude"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Longitude"
+            android:inputType="numberDecimal"
+            android:enabled="false"/>
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

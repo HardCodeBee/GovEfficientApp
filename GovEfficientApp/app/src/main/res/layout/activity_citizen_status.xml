@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <ImageView
+            android:id="@+id/ball_submitted"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ball_inactive" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/arrow_right" />
+
+        <ImageView
+            android:id="@+id/ball_approved"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ball_inactive" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/arrow_right" />
+
+        <ImageView
+            android:id="@+id/ball_working"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ball_inactive" />
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/arrow_right" />
+
+        <ImageView
+            android:id="@+id/ball_done"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ball_inactive" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/status_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Status here"
+        android:textSize="18sp"
+        android:paddingTop="8dp" />
+</LinearLayout>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".View.Coordinator.CoordinatorDashboardReportsTop">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/coordinator_dashboard_report_top_swiper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            style="@style/CategoryContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:context=".View.Coordinator.CoordinatorDashboardReportsTop">
+
+            <LinearLayout
+                android:id="@+id/category_submitted"
+                style="@style/CategoryContainer"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <TextView
+                    android:id="@+id/submitted_text"
+                    style="@style/CategoryContainer.TextView"
+                    android:text="New Reports" />
+
+                <TextView
+                    android:id="@+id/submitted_count_bubble"
+                    style="@style/CountBubble"
+                    android:text="error"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:src="@android:drawable/ic_menu_more" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/divider1"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                app:layout_constraintEnd_toEndOf="@+id/category_submitted"
+                app:layout_constraintStart_toStartOf="@+id/category_submitted"
+                app:layout_constraintTop_toBottomOf="@+id/category_submitted" />
+
+            <LinearLayout
+                android:id="@+id/category_approved"
+                style="@style/CategoryContainer"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/divider1">
+
+                <TextView
+                    android:id="@+id/approved_text"
+                    style="@style/CategoryContainer.TextView"
+                    android:text="Assign Required" />
+
+                <TextView
+                    android:id="@+id/approved_count_bubble"
+                    style="@style/CountBubble"
+                    android:text="error"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:src="@android:drawable/ic_menu_more" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/divider2"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                app:layout_constraintEnd_toEndOf="@+id/category_approved"
+                app:layout_constraintStart_toStartOf="@+id/category_approved"
+                app:layout_constraintTop_toBottomOf="@+id/category_approved" />
+
+            <LinearLayout
+                android:id="@+id/category_working"
+                style="@style/CategoryContainer"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/divider2">
+
+                <TextView
+                    android:id="@+id/working_text"
+                    style="@style/CategoryContainer.TextView"
+                    android:text="Working" />
+
+                <TextView
+                    android:id="@+id/working_count_bubble"
+                    style="@style/CountBubble"
+                    android:text="error"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageView3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:src="@android:drawable/ic_menu_more" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/divider3"
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                app:layout_constraintEnd_toEndOf="@+id/category_working"
+                app:layout_constraintStart_toStartOf="@+id/category_working"
+                app:layout_constraintTop_toBottomOf="@+id/category_working" />
+
+            <LinearLayout
+                android:id="@+id/category_done"
+                style="@style/CategoryContainer"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/divider3">
+
+                <TextView
+                    android:id="@+id/done_text"
+                    style="@style/CategoryContainer.TextView"
+                    android:text="Done" />
+
+                <TextView
+                    android:id="@+id/done_count_bubble"
+                    style="@style/CountBubble"
+                    android:text="error"
+                    android:visibility="invisible" />
+
+                <ImageView
+                    android:id="@+id/imageView4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:src="@android:drawable/ic_menu_more" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

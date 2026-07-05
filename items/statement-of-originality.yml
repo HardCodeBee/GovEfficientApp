@@ -1,0 +1,77 @@
+## Pledge of Academic Integrity
+<DO NOT MODIFY THE STRUCTURE OF THIS FILE>
+    
+I am committed to being a person of integrity.
+    
+I pledge, as a member of the Australian National University community,
+to abide by and uphold the standards of academic integrity outlined in
+the ANU statement on [honesty and plagiarism](http://www.anu.edu.au/students/program-administration/assessments-exams/academic-honesty-plagiarism),
+and I am aware of the relevant
+[legislation](https://www.legislation.gov.au/Details/F2021L00997),
+  and understand the consequences of me breaching those rules. I confirm that my answers to the questions below will be truthful, up to date and complete.
+# for information & examples on how to fill this out correctly, see
+# https://cs.anu.edu.au/courses/comp1720/resources/faq/#statement-of-originality
+# this document has been modified for the purpose of the COMP2100/6442 group assignment.
+
+## Research
+  We may use data related to this assignment, including this statement, for research purposes to improve computing education and student experience. Your participation is entirely voluntary and any personal information will be anonymized and kept confidential. Your identity will not be disclosed in any research reports or publications. To opt out of this research, uncheck below.
+- [X] I consent to use my data for research purposes.
+
+
+declaration: >-
+  I declare that everything I have submitted in this assignment is entirely our
+  own work, with the following exceptions:
+  
+
+# add as many "url+licence+comment" entries as necessary
+# (or remove it altogether if you haven't used any external code)
+code:
+  - comment:
+    url:
+    licence:
+
+
+# add as many "url+licence+comment" entries as necessary
+# (or remove it altogether if you haven't used any external assets)
+assets: canberra.mbtiles, style.json, sprite*, fonts/
+  - comment: Used MPAndroidChart to visualize maintenance report statistics via bar, line, and pie charts.
+    url: https://github.com/PhilJay/MPAndroidChart
+    licence: Apache License 2.0
+
+  - comment: Used MapLibre SDK to implement map-based location picking and custom tile rendering, display maintenance reports as custom markers on an interactive map.
+    url: https://maplibre.org
+    licence: BSD 2-Clause License
+
+
+
+
+
+### Questions (answer before final submission):
+1. You (as a group) completed this work (tick the most appropriate option):
+  - [ ] by yourself (as a group) without the help of others;
+    [x] with Gen AI tools (e.g., ChatGPT, Co-Pilot).
+    [ ] using online resources (e.g., Stackoverflow, blogs)
+
+2. If not completed by yourself only, how did the use of Gen AI tools (and which ones), contribute to completing this assignment?
+  - Tool(s): DeepSeek(LLM), mostly helped with debugging. ChatGPT(LLM), helped with improving comments. Qwen(LLM), helped with debugging.
+  
+3. How did they contribute to the completion of this assignment?
+  - Helped with analyzing complex bugs and improve comments' quality.
+
+4. How long did it take to complete this assignment (approximately, in hours)?
+  - <65> hours
+
+
+
+# for each member, sign by inputting your name and uid here (remove any empty "name+uid" entries)
+members:
+  - name:Shengjie Liu
+    uid:u7830488
+  - name:Remon CHENG
+    uid:u7891346
+  - name:Howard Zhang
+    uid:u7877905
+  - name:Boliang Liu
+    uid:u7804863
+  - name:Ruimin Ba
+    uid:u7837178

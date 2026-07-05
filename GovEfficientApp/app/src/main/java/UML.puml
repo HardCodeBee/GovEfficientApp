@@ -1,0 +1,240 @@
+@startuml SimplifiedAppFacade
+skinparam packagePadding 20
+skinparam packageMargin 30
+skinparam linetype ortho
+
+' ===== Facade Layer =====
+package "Facade" {
+  class AppFacade {
+    - citizenService: Services.CitizenService
+    - workerService: Services.WorkerService
+    - coordinatorService: Services.CoordinatorService
+    - searchService: Services.SearchService
+    - generalService: Services.GeneralService
+    - chatService: Services.ChatService
+    --
+    + getInstance(context: Context): AppFacade
+    + setInstance(facade: AppFacade): void
+    + coordinatorAssignWorkToWorkers(reportID: int, assignment: Model.Assignment): boolean
+    + workerMarkAssignmentAsDone(assignmentID: int, reportID: int, workerID: int): boolean
+    + citizenSubmitReport(report: Model.MaintenanceReport): boolean
+    + askFromNewChat(message: String, engineId: String): String
+    + searchReports(query: String): List<Model.MaintenanceReport>
+  }
+}
+
+' ===== Service Layer =====
+package "Services" {
+  class CitizenService {
+    - maintenanceReportDAO: Model.MaintenanceReportDAOInterface
+    --
+    + submitReport(report: Model.MaintenanceReport): boolean
+    + getAllSubmittedReports(citizenID: int): List<Model.MaintenanceReport>
+    + createReport(user: Model.User, issueType: Enums.IssueType, description: String, latitude: double, longitude: double): Model.MaintenanceReport
+  }
+
+  class WorkerService {
+    - maintenanceReportDAO: Model.MaintenanceReportDAOInterface
+    - assignmentDAO: Model.AssignmentDAOInterface
+    - searchService: Services.SearchService
+    --
+    + markAssignmentAsDone(assignmentID: int, reportID: int, workerID: int): boolean
+    + getOngoingAssignmentsByWorker(workerID: int): List<Model.Assignment>
+    + getFinishedAssignments(workerID: int): List<Model.Assignment>
+    + reassignAssignment(assignmentID: int, newWorkerID: int): boolean
+  }
+
+  class CoordinatorService {
+    - maintenanceReportDAO: Model.MaintenanceReportDAOInterface
+    - assignmentDAO: Model.AssignmentDAOInterface
+    - userDAO: Model.UserDAOInterface
+    - searchService: Services.SearchService
+    --
+    + assignWorkToWorkers(reportID: int, assignment: Model.Assignment): boolean
+    + getAllSubmittedReports(): List<Model.MaintenanceReport>
+    + getAllApprovedReports(): List<Model.MaintenanceReport>
+    + createAssignment(workerIDs: List<Integer>, instruction: String, reportID: int, coordinatorID: int): Model.Assignment
+    + approveReport(reportID: int): boolean
+    + rejectReport(reportID: int): boolean
+    + getAllWorkers(): List<Model.User>
+    + sendNotification(userID: int, message: String): void
+  }
+
+  class SearchService {
+    - searchEngine: Model.SearchEngine
+    --
+    + search(query: String): List<Model.MaintenanceReport>
+    + advancedSearch(filter: Map<String, Object>): List<Model.MaintenanceReport>
+  }
+
+  class GeneralService {
+    - maintenanceReportDAO: Model.MaintenanceReportDAOInterface
+    - assignmentDAO: Model.AssignmentDAOInterface
+    - userDAO: Model.UserDAOInterface
+    --
+    + submitReport(report: Model.MaintenanceReport): boolean
+    + changeAssignmentState(assignmentID: int, newStatus: Enums.ReportStatus): boolean
+    + getAllUsers(): List<Model.User>
+    + deleteReport(reportID: int): boolean
+  }
+
+  class ChatService {
+    - chatHistoryDAO: Model.ChatHistoryDAOInterface
+    - engineId: String
+    --
+    + ask(message: String): String
+    + getChatHistory(sessionID: String): List<String>
+    + clearHistory(sessionID: String): void
+  }
+}
+
+
+' ===== Model Layer =====
+package "Model" {
+  interface MaintenanceReportDAOInterface {
+    + save(report: MaintenanceReport): void
+    + findById(id: int): MaintenanceReport
+    + update(report: MaintenanceReport): void
+    + delete(id: int): void
+    + findByStatus(status: Enums.ReportStatus): List<MaintenanceReport>
+    + findByUser(userId: int): List<MaintenanceReport>
+  }
+
+  interface AssignmentDAOInterface {
+    + save(assignment: Assignment): void
+    + findById(id: int): Assignment
+    + update(assignment: Assignment): void
+    + delete(id: int): void
+    + findByReportId(reportId: int): List<Assignment>
+    + findByWorkerId(workerId: int): List<Assignment>
+  }
+
+  interface UserDAOInterface {
+    + save(user: User): void
+    + findById(id: int): User
+    + update(user: User): void
+    + delete(id: int): void
+    + findAll(): List<User>
+  }
+
+  interface ChatHistoryDAOInterface {
+    + saveMessage(sessionId: String, message: String): void
+    + getMessagesBySession(sessionId: String): List<String>
+    + deleteHistory(sessionId: String): void
+  }
+
+  interface SearchEngine {
+    + execute(query: String): List<MaintenanceReport>
+    + index(entity: Object): void
+    + remove(entityId: int): void
+  }
+
+  class ChatEngineFactory {
+    + of(id: String): ChatEngine
+  }
+
+  class MaintenanceReport {
+    - id: int
+    - issueType: Enums.IssueType
+    - description: String
+    - latitude: double
+    - longitude: double
+    - status: Enums.ReportStatus
+    - createdBy: Model.User
+    - assignedTo: List<Model.User>
+    --
+    + getStatus(): Enums.ReportStatus
+    + updateStatus(newStatus: Enums.ReportStatus): void
+    + assignTo(user: Model.User): void
+    + toString(): String
+  }
+
+  class Assignment {
+    - id: int
+    - reportID: int
+    - workerID: int
+    - instruction: String
+    - status: Enums.ReportStatus
+    --
+    + getInstruction(): String
+    + setInstruction(text: String): void
+    + getStatus(): Enums.ReportStatus
+    + setStatus(newStatus: Enums.ReportStatus): void
+    + detail(): String
+  }
+
+  class User {
+    - id: int
+    - name: String
+    - role: Enums.UserRole
+    --
+    + getName(): String
+    + setName(name: String): void
+    + getRole(): Enums.UserRole
+    + setRole(role: Enums.UserRole): void
+    + isAdmin(): boolean
+  }
+}
+
+' ===== View Layer =====
+package "View" {
+  class LoginActivity {
+    - appFacade: Facade.AppFacade
+    --
+    + onCreate(savedInstanceState: Bundle): void
+    + launchActivity(role: Enums.UserRole, email: String, user: Model.User): void
+  }
+
+  class CitizenActivity {
+    - appFacade: Facade.AppFacade
+    --
+    + onCreate(savedInstanceState: Bundle): void
+    + refreshReportList(user: Model.User, email: String): void
+  }
+
+  class CoordinatorActivity {
+    - appFacade: Facade.AppFacade
+    --
+    + onCreate(savedInstanceState: Bundle): void
+    + onAssigned(report: Model.MaintenanceReport): void
+  }
+
+  class WorkerActivity {
+    - appFacade: Facade.AppFacade
+    --
+    + onCreate(savedInstanceState: Bundle): void
+    + refreshAssignmentList(user: Model.User, email: String): void
+  }
+}
+
+' ===== Relationships =====
+Facade.AppFacade --> Services.CitizenService
+Facade.AppFacade --> Services.WorkerService
+Facade.AppFacade --> Services.CoordinatorService
+Facade.AppFacade --> Services.SearchService
+Facade.AppFacade --> Services.GeneralService
+Facade.AppFacade --> Services.ChatService
+
+Services.CitizenService --> Model.MaintenanceReportDAOInterface
+Services.WorkerService --> Model.AssignmentDAOInterface
+Services.WorkerService --> Services.SearchService
+Services.CoordinatorService --> Model.UserDAOInterface
+Services.CoordinatorService --> Services.SearchService
+Services.GeneralService --> Model.UserDAOInterface
+Services.GeneralService --> Model.MaintenanceReportDAOInterface
+Services.GeneralService --> Model.AssignmentDAOInterface
+
+Services.SearchService --> Model.SearchEngine
+Services.ChatService --> Model.ChatHistoryDAOInterface
+Services.ChatService --> Model.ChatEngineFactory
+
+Model.MaintenanceReportDAOInterface ..> Model.MaintenanceReport
+Model.AssignmentDAOInterface ..> Model.Assignment
+Model.UserDAOInterface ..> Model.User
+
+View.LoginActivity --> Facade.AppFacade
+View.CitizenActivity --> Facade.AppFacade
+View.CoordinatorActivity --> Facade.AppFacade
+View.WorkerActivity --> Facade.AppFacade
+
+@enduml

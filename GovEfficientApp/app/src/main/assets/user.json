@@ -1,0 +1,154 @@
+[
+  {
+    "userId": 0,
+    "name": "comp2100",
+    "email": "comp2100@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0470602676",
+    "password": "0e7f35c5d378da39a8fa1e76f7c243bb57247ccccc55379ec6ac7acb12ff494c"
+  },
+  {
+    "userId": 1,
+    "name": "comp6442",
+    "email": "comp6442@anu.edu.au",
+    "role": "COORDINATOR",
+    "phoneNumber": "0477105692",
+    "password": "a4e86803396645008c33da3e09f676cbc3c83e00b5772fdad52fb8beb8482613"
+  },
+  {
+    "userId": 2,
+    "name": "Taylor Williams",
+    "email": "CITIZEN1@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0466406470",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 3,
+    "name": "Taylor Clark",
+    "email": "CITIZEN2@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0443801289",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 4,
+    "name": "Cameron Williams",
+    "email": "COORDINATOR1@anu.edu.au",
+    "role": "COORDINATOR",
+    "phoneNumber": "0464392294",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 5,
+    "name": "Drew Smith",
+    "email": "COORDINATOR2@anu.edu.au",
+    "role": "COORDINATOR",
+    "phoneNumber": "0485028131",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 6,
+    "name": "Morgan Lee",
+    "email": "WORKER1@anu.edu.au",
+    "role": "WORKER",
+    "phoneNumber": "0490942912",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 7,
+    "name": "Drew Smith",
+    "email": "WORKER2@anu.edu.au",
+    "role": "WORKER",
+    "phoneNumber": "0489555105",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 8,
+    "name": "Jordan Williams",
+    "email": "WORKER3@anu.edu.au",
+    "role": "WORKER",
+    "phoneNumber": "0432042787",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 9,
+    "name": "Chris Brown",
+    "email": "WORKER4@anu.edu.au",
+    "role": "WORKER",
+    "phoneNumber": "0453303440",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 10,
+    "name": "Alex Jones",
+    "email": "WORKER5@anu.edu.au",
+    "role": "COORDINATOR",
+    "phoneNumber": "0461186891",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 11,
+    "name": "Howard Zhang",
+    "email": "ctest",
+    "role": "CITIZEN",
+    "phoneNumber": "0461389693",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 12,
+    "name": "Boliang Liu",
+    "email": "wtest",
+    "role": "WORKER",
+    "phoneNumber": "0461389694",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 13,
+    "name": "Lee",
+    "email": "test",
+    "role": "COORDINATOR",
+    "phoneNumber": "123456",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 14,
+    "name": "Remon CHENG",
+    "email": "otest",
+    "role": "COORDINATOR",
+    "phoneNumber": "0000000000",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 15,
+    "name": "Alex Jones",
+    "email": "CITIZEN3@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0461186891",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 16,
+    "name": "Alex Jones",
+    "email": "CITIZEN4@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0461186891",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+    "userId": 17,
+    "name": "Alex Jones",
+    "email": "CITIZEN5@anu.edu.au",
+    "role": "CITIZEN",
+    "phoneNumber": "0461186891",
+    "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+  },
+  {
+  "userId": 18,
+  "name": "comp3100",
+  "email": "comp3100@anu.edu.au",
+  "role": "WORKER",
+  "phoneNumber": "0477105692",
+  "password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+}
+]

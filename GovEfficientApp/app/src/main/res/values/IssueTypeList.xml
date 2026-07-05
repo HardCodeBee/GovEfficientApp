@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="IssueTypeList">
+        <item>Choose…</item>
+        <item>Road Damage</item>
+        <item>Facility Damage</item>
+        <item>Light Issue</item>
+        <item>Water Issue</item>
+        <item>Other</item>
+    </string-array>
+</resources>
